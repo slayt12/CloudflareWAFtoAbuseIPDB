@@ -1,0 +1,41 @@
+[package]
+name = "cloudflarewaftoabuseipdb"
+version = "0.1.1"
+edition = "2021"
+description = "Cloudflare WAF to AbuseIPDB Sync Tool"
+license = "MIT"
+authors = ["Gabriel"]
+
+[dependencies]
+tokio = { version = "1.38", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+dotenvy = "0.15"
+chrono = { version = "0.4", features = ["serde"] }
+log = "0.4"
+env_logger = "0.11"
+ipnet = "2.12"
+
+[dev-dependencies]
+tempfile = "3.10"
+
+[package.metadata.deb]
+maintainer = "Gabriel <gabriel@slaytons.net>"
+copyright = "2026, Gabriel"
+section = "utility"
+priority = "optional"
+extended-description = """\
+A robust background service that syncs blocked IP addresses from Cloudflare Web Application Firewall (WAF) to AbuseIPDB. Includes CIDR whitelisting, cache persistence, and sanitization."""
+assets = [
+    ["target/release/cloudflarewaftoabuseipdb", "usr/bin/cloudflarewaftoabuseipdb", "755"],
+    ["cloudflarewaftoabuseipdb.service", "lib/systemd/system/cloudflarewaftoabuseipdb.service", "644"],
+    ["default_config.json", "etc/cloudflarewaftoabuseipdb/config.json", "644"],
+]
+
+[package.metadata.generate-rpm]
+assets = [
+    { source = "target/release/cloudflarewaftoabuseipdb", dest = "/usr/bin/cloudflarewaftoabuseipdb", mode = "755" },
+    { source = "cloudflarewaftoabuseipdb.service", dest = "/usr/lib/systemd/system/cloudflarewaftoabuseipdb.service", mode = "644" },
+    { source = "default_config.json", dest = "/etc/cloudflarewaftoabuseipdb/config.json", mode = "644", config = true },
+]

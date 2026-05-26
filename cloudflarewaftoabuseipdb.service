@@ -1,0 +1,13 @@
+[Unit]
+Description=Cloudflare WAF to AbuseIPDB Sync Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/cloudflarewaftoabuseipdb --config=/etc/cloudflarewaftoabuseipdb/config.json
+Restart=always
+RestartSec=10
+Environment=RUST_LOG=info
+
+[Install]
+WantedBy=multi-user.target
